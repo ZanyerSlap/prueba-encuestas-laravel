@@ -13,7 +13,7 @@ class EncuestaSatisfaccion extends Model
 
     /**
      * Laravel por defecto buscaría una tabla llamada "encuesta_satisfaccions".
-     * Como la prueba exige el nombre exacto "encuestas_satisfaccion" lo declaramos manualmente aquí.
+     * Como la prueba exige el nombre exacto "encuestas_satisfaccion", lo declaramos manualmente aquí.
      */
     protected $table = 'encuestas_satisfaccion';
 
