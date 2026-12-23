@@ -133,7 +133,7 @@ http://127.0.0.1:8000
 
 ![Formulario de registro](app/docs/formulario.png)
 
-### Formulario de registro
+### Errores al enviar datos
 
 ![Posibles errores de registro](app/docs/error-datos.png)
 
