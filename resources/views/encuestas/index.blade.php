@@ -95,7 +95,7 @@
         @forelse ($encuestas as $encuesta)
             @php
                 // Obtener iniciales del nombre para el avatar
-                $partes = preg_split('/\s+/', trim($encuesta->nombre));
+                $partes = preg_split('/\s+/u', trim((string) $encuesta->nombre)) ?: [];
                 $iniciales = strtoupper(
                     mb_substr($partes[0] ?? '', 0, 1) .
                     (isset($partes[1]) ? mb_substr($partes[1], 0, 1) : '')
@@ -106,18 +106,22 @@
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
 
                     <!-- Avatar + datos del cliente -->
-                    <div class="flex items-start gap-3.5">
+                    <div class="flex min-w-0 flex-1 items-start gap-3.5">
                         <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-extrabold text-blue-700">
                             {{ $iniciales ?: '?' }}
                         </div>
-                        <div class="min-w-0">
-                            <h2 class="truncate text-base font-bold text-slate-900">{{ $encuesta->nombre }}</h2>
-                            <p class="truncate text-sm text-slate-500">{{ $encuesta->correo }}</p>
+                        <div class="min-w-0 flex-1">
+                            <h2 class="break-words [overflow-wrap: anywhere] text-base font-bold leading-snug text-slate-900">
+                                {{ $encuesta->nombre }}
+                            </h2>
+                            <p class="mt-0.5 break-words [overflow-wrap: anywhere] text-sm leading-snug text-slate-500">
+                                {{ $encuesta->correo }}
+                            </p>
                         </div>
                     </div>
 
                     <!-- Fecha de registro -->
-                    <div class="flex items-center gap-1.5 text-xs font-medium text-slate-400 sm:shrink-0">
+                    <div class="flex shrink-0 items-center gap-1.5 text-xs font-medium text-slate-400">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
@@ -139,7 +143,7 @@
 
                 <!-- Comentarios -->
                 @if ($encuesta->comentarios)
-                    <div class="mt-3.5 rounded-xl bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700 ring-1 ring-inset ring-slate-100 whitespace-pre-line">
+                    <div class="mt-3.5 whitespace-pre-line break-words [overflow-wrap: anywhere] rounded-xl bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700 ring-1 ring-inset ring-slate-100">
                         {{ $encuesta->comentarios }}
                     </div>
                 @else

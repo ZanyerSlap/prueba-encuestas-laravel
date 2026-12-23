@@ -21,7 +21,6 @@
 
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; }
-        /* Animación suave del modal */
         .modal-enter { animation: modalIn .22s ease-out; }
         @keyframes modalIn {
             from { opacity: 0; transform: scale(.96) translateY(8px); }
@@ -107,6 +106,12 @@
                             {{ $message }}
                         </p>
                     @enderror
+                    <p id="error-nombre" class="mt-1.5 hidden items-start gap-1.5 text-sm font-medium text-red-600">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                        </svg>
+                        <span></span>
+                    </p>
                 </div>
 
                 <!-- Correo -->
@@ -133,6 +138,12 @@
                             {{ $message }}
                         </p>
                     @enderror
+                    <p id="error-correo" class="mt-1.5 hidden items-start gap-1.5 text-sm font-medium text-red-600">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                        </svg>
+                        <span></span>
+                    </p>
                 </div>
 
                 <!-- Calificación con estrellas -->
@@ -150,17 +161,17 @@
                                 @for ($i = 1; $i <= 5; $i++)
                                     <button type="button"
                                             class="star group rounded-lg p-1 text-3xl leading-none transition-transform duration-150 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500
-                                                   {{ $i <= old('calificacion', 5) ? 'active text-amber-400' : 'text-slate-300' }}"
+                                                   {{ $i <= (int) old('calificacion', 5) ? 'active text-amber-400' : 'text-slate-300' }}"
                                             data-value="{{ $i }}"
                                             aria-label="{{ $i }} {{ $i === 1 ? 'estrella' : 'estrellas' }}"
-                                            aria-pressed="{{ $i <= old('calificacion', 5) ? 'true' : 'false' }}">
+                                            aria-pressed="{{ $i <= (int) old('calificacion', 5) ? 'true' : 'false' }}">
                                         ★
                                     </button>
                                 @endfor
                             </div>
 
                             <span id="ratingLabel" class="rounded-full bg-amber-50 px-3 py-1 text-sm font-bold text-amber-700 ring-1 ring-inset ring-amber-200">
-                                {{ old('calificacion', 5) }} / 5 estrellas
+                                {{ (int) old('calificacion', 5) }} / 5 estrellas
                             </span>
                         </div>
                         <p class="mt-2 text-xs text-slate-500">Haz clic en las estrellas para calificar el servicio.</p>
@@ -174,6 +185,12 @@
                             {{ $message }}
                         </p>
                     @enderror
+                    <p id="error-calificacion" class="mt-1.5 hidden items-start gap-1.5 text-sm font-medium text-red-600">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                        </svg>
+                        <span></span>
+                    </p>
                 </div>
 
                 <!-- Comentarios -->
@@ -196,6 +213,12 @@
                             {{ $message }}
                         </p>
                     @enderror
+                    <p id="error-comentarios" class="mt-1.5 hidden items-start gap-1.5 text-sm font-medium text-red-600">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                        </svg>
+                        <span></span>
+                    </p>
                 </div>
 
                 <!-- Botón enviar -->
@@ -216,10 +239,10 @@
         </p>
     </main>
 
-    <!-- Modal de confirmación (solo aparece si el controlador redirige con session('registrado')) -->
+    <!-- Modal de confirmación (backend: session('registrado')) -->
     <div id="modalConfirmacion"
          role="dialog" aria-modal="true" aria-labelledby="modalTitle"
-         class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm {{ session('registrado') ? '' : 'hidden' }}">
+         class="fixed inset-0 z-50 {{ session('registrado') ? 'flex' : 'hidden' }} items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
         <div class="modal-enter w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-2xl">
             <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                 <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -240,6 +263,30 @@
                     Ver listado
                 </a>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal de errores de validación frontend (reemplaza alert del navegador) -->
+    <div id="modalValidacion"
+         role="alertdialog" aria-modal="true" aria-labelledby="modalValidacionTitle"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+        <div class="modal-enter w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 text-center shadow-2xl">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-100 text-red-600">
+                <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+                </svg>
+            </div>
+            <h2 id="modalValidacionTitle" class="mt-4 text-xl font-extrabold text-slate-900">
+                Revisa los datos ingresados
+            </h2>
+            <p id="modalValidacionMensaje" class="mt-2 text-sm text-slate-600">
+                Hay campos que necesitan tu atención antes de enviar:
+            </p>
+            <ul id="modalValidacionLista" class="mt-4 space-y-1.5 rounded-xl bg-red-50 p-3 text-left text-sm font-medium text-red-700 ring-1 ring-inset ring-red-100"></ul>
+            <button type="button" id="btnCerrarValidacion"
+                    class="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">
+                Entendido
+            </button>
         </div>
     </div>
 
@@ -278,39 +325,145 @@
         comentarios.addEventListener('input', actualizarContador);
         actualizarContador();
 
-        // 3. Validación frontend (plus) antes de enviar
-        const form = document.getElementById('formEncuesta');
-        form.addEventListener('submit', function (e) {
-            const nombre = document.getElementById('nombre').value.trim();
-            const correo = document.getElementById('correo').value.trim();
-            const cal = parseInt(inputCalificacion.value, 10);
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        // 3. Manejo de errores frontend personalizados (sin alert)
+        const modalValidacion = document.getElementById('modalValidacion');
+        const modalValidacionLista = document.getElementById('modalValidacionLista');
+        const btnCerrarValidacion = document.getElementById('btnCerrarValidacion');
 
-            if (!nombre || nombre.length > 255) {
-                e.preventDefault();
-                alert('Por favor ingresa un nombre válido (máximo 255 caracteres).');
-                return;
+        function mostrarErrorCampo(idError, mensaje) {
+            const p = document.getElementById(idError);
+            if (!p) return;
+            const span = p.querySelector('span');
+            if (span) span.textContent = mensaje;
+            p.classList.remove('hidden');
+            p.classList.add('flex');
+        }
+
+        function limpiarErrorCampo(idError, inputEl) {
+            const p = document.getElementById(idError);
+            if (p) {
+                p.classList.add('hidden');
+                p.classList.remove('flex');
             }
-            if (!correo || !emailRegex.test(correo) || correo.length > 255) {
-                e.preventDefault();
-                alert('Por favor ingresa un correo electrónico válido.');
-                return;
+            if (inputEl) {
+                inputEl.classList.remove('border-red-400', 'focus:border-red-500', 'focus:ring-red-500/10');
+                inputEl.classList.add('border-slate-300');
             }
-            if (isNaN(cal) || cal < 1 || cal > 5) {
-                e.preventDefault();
-                alert('La calificación debe ser entre 1 y 5 estrellas.');
+        }
+
+        function marcarErrorInput(inputEl) {
+            if (!inputEl) return;
+            inputEl.classList.remove('border-slate-300');
+            inputEl.classList.add('border-red-400', 'focus:border-red-500', 'focus:ring-red-500/10');
+        }
+
+        function abrirModalValidacion(errores) {
+            modalValidacionLista.innerHTML = '';
+            errores.forEach(err => {
+                const li = document.createElement('li');
+                li.textContent = `• ${err}`;
+                modalValidacionLista.appendChild(li);
+            });
+            modalValidacion.classList.remove('hidden');
+            modalValidacion.classList.add('flex');
+        }
+
+        function cerrarModalValidacion() {
+            modalValidacion.classList.add('hidden');
+            modalValidacion.classList.remove('flex');
+        }
+
+        btnCerrarValidacion.addEventListener('click', cerrarModalValidacion);
+        modalValidacion.addEventListener('click', (e) => {
+            if (e.target === modalValidacion) cerrarModalValidacion();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modalValidacion.classList.contains('hidden')) {
+                cerrarModalValidacion();
             }
         });
 
-        // 4. Cerrar modal con Escape o clic fuera
-        const modal = document.getElementById('modalConfirmacion');
-        function cerrarModal() {
-            modal.classList.add('hidden');
+        // Limpiar errores al escribir/cambiar
+        const inputNombre = document.getElementById('nombre');
+        const inputCorreo = document.getElementById('correo');
+        inputNombre.addEventListener('input', () => limpiarErrorCampo('error-nombre', inputNombre));
+        inputCorreo.addEventListener('input', () => limpiarErrorCampo('error-correo', inputCorreo));
+        comentarios.addEventListener('input', () => limpiarErrorCampo('error-comentarios', comentarios));
+        stars.forEach(s => s.addEventListener('click', () => limpiarErrorCampo('error-calificacion', null)));
+
+        // 4. Validación al enviar
+        const form = document.getElementById('formEncuesta');
+        form.addEventListener('submit', function (e) {
+            const nombre = inputNombre.value.trim();
+            const correo = inputCorreo.value.trim();
+            const cal = parseInt(inputCalificacion.value, 10);
+            const comentarioVal = comentarios.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            const errores = [];
+
+            // Limpiar errores previos
+            limpiarErrorCampo('error-nombre', inputNombre);
+            limpiarErrorCampo('error-correo', inputCorreo);
+            limpiarErrorCampo('error-calificacion', null);
+            limpiarErrorCampo('error-comentarios', comentarios);
+
+            if (!nombre) {
+                errores.push('El nombre es obligatorio.');
+                mostrarErrorCampo('error-nombre', 'El nombre es obligatorio.');
+                marcarErrorInput(inputNombre);
+            } else if (nombre.length > 255) {
+                errores.push('El nombre no puede superar los 255 caracteres.');
+                mostrarErrorCampo('error-nombre', 'El nombre no puede superar los 255 caracteres.');
+                marcarErrorInput(inputNombre);
+            }
+
+            if (!correo) {
+                errores.push('El correo electrónico es obligatorio.');
+                mostrarErrorCampo('error-correo', 'El correo electrónico es obligatorio.');
+                marcarErrorInput(inputCorreo);
+            } else if (!emailRegex.test(correo) || correo.length > 255) {
+                errores.push('Ingresa un correo electrónico válido (máximo 255 caracteres).');
+                mostrarErrorCampo('error-correo', 'Ingresa un correo electrónico válido (máximo 255 caracteres).');
+                marcarErrorInput(inputCorreo);
+            }
+
+            if (isNaN(cal) || cal < 1 || cal > 5) {
+                errores.push('La calificación debe ser entre 1 y 5 estrellas.');
+                mostrarErrorCampo('error-calificacion', 'La calificación debe ser entre 1 y 5 estrellas.');
+            }
+
+            if (comentarioVal.length > 500) {
+                errores.push('Los comentarios no pueden superar los 500 caracteres.');
+                mostrarErrorCampo('error-comentarios', 'Los comentarios no pueden superar los 500 caracteres.');
+                marcarErrorInput(comentarios);
+            }
+
+            if (errores.length > 0) {
+                e.preventDefault();
+                abrirModalValidacion(errores);
+                if (!nombre || nombre.length > 255) inputNombre.focus();
+                else if (!correo || !emailRegex.test(correo)) inputCorreo.focus();
+                return;
+            }
+        });
+
+        // 5. Modal de confirmación (backend session('registrado'))
+        const modalConfirmacion = document.getElementById('modalConfirmacion');
+        function cerrarModalConfirmacion() {
+            modalConfirmacion.classList.add('hidden');
+            modalConfirmacion.classList.remove('flex');
         }
-        if (modal && !modal.classList.contains('hidden')) {
-            modal.addEventListener('click', (e) => { if (e.target === modal) cerrarModal(); });
-            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModal(); });
+        if (modalConfirmacion && !modalConfirmacion.classList.contains('hidden')) {
+            modalConfirmacion.addEventListener('click', (e) => {
+                if (e.target === modalConfirmacion) cerrarModalConfirmacion();
+            });
         }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalConfirmacion && !modalConfirmacion.classList.contains('hidden')) {
+                cerrarModalConfirmacion();
+            }
+        });
     </script>
 </body>
 </html>
