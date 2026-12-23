@@ -1,59 +1,191 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Prueba Práctica
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Pequeña aplicación web desarrollada con **Laravel** para registrar la opinión de clientes sobre un servicio y consultar las reseñas guardadas.
 
-## About Laravel
+El proyecto sigue una estructura **MVC (Modelo - Vista - Controlador)** con validaciones tanto en el backend como en el frontend.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Funcionalidades
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Formulario de registro** con los campos:
+  - Nombre (obligatorio, máximo 255 caracteres).
+  - Correo electrónico (obligatorio, formato válido y máximo 255 caracteres).
+  - Calificación de 1 a 5 estrellas (valor por defecto: 5).
+  - Comentarios (opcional, máximo 500 caracteres).
+- **Validación en backend** con mensajes de error claros junto a cada campo, conservando lo que el usuario ya había escrito.
+- **Validación en frontend** con modal e indicadores visuales.
+- **Modal de confirmación** al guardar correctamente la reseña.
+- **Listado de reseñas** ordenado de la más reciente a la más antigua, con los campos ya mencionados.
+- **Navegación** entre el formulario y el listado.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Tecnologías usadas y versiones
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **PHP:** 8.2+ (ejecutado con XAMPP en Windows)
+- **Laravel Framework:** 12.77.0
+- **Composer:** 2.x
+- **Base de datos:** SQLite 3 (archivo local `database/database.sqlite`)
+- **Frontend:** Blade (plantillas de Laravel), HTML5, Tailwind CSS (vía CDN), JavaScript vanilla
+- **Control de versiones:** Git y GitHub
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
-### Premium Partners
+## Pasos para instalar y ejecutar desde cero
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Requisitos previos
 
-## Contributing
+- PHP 8.2 o superior con las extensiones `zip`, `openssl`, `mbstring`, `pdo_sqlite` y `fileinfo` habilitadas.
+- Composer instalado.
+- Git instalado (opcional para clonar).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Code of Conduct
+## Ejecución paso a paso
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Sigue estos pasos en orden desde la terminal. Cada comando incluye una breve explicación de lo que hace.
 
-## Security Vulnerabilities
+> **NOTA:** si usas Git Bash, Linux o macOS, donde se indica `copy` usa `cp`, y donde se indica `type nul >` usa `touch`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Paso 1: Clonar el repositorio
 
-## License
+Descarga el proyecto y entra a la carpeta:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+git clone https://github.com/ZanyerSlap/prueba-encuestas-laravel.git
+cd prueba-encuestas-laravel
+```
+
+### Paso 2: Instalar dependencias de PHP
+
+Instala todos los paquetes necesarios definidos en `composer.json`:
+
+```bash
+composer install
+```
+
+> Esto crea la carpeta `vendor/` con Laravel y sus dependencias.
+
+### Paso 3: Configurar el archivo de entorno
+
+Copia el archivo de ejemplo para crear tu configuración local:
+
+```cmd
+copy .env.example .env
+```
+
+Genera la clave de seguridad de la aplicación:
+
+```bash
+php artisan key:generate
+```
+
+Verifica que tu `.env` tenga la conexión a SQLite:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+> El archivo `.env` es local.
+
+### Paso 4: Crear la base de datos SQLite
+
+Crea el archivo vacío donde se guardará la base de datos:
+
+```cmd
+type nul > database\database.sqlite
+```
+
+> En Git Bash / Linux / macOS usa: `touch database/database.sqlite`
+
+### Paso 5: Ejecutar las migraciones
+
+Crea las tablas definidas en las migraciones, incluida `encuestas_satisfaccion`:
+
+```bash
+php artisan migrate
+```
+
+> Si todo sale bien verás `DONE` en la consola. La tabla se crea dentro de `database/database.sqlite`.
+
+### Paso 6: Levantar el servidor local
+
+Inicia el servidor de desarrollo de Laravel:
+
+```bash
+php artisan serve
+```
+
+Abre en tu navegador:
+
+```text
+http://127.0.0.1:8000
+```
+
+> Deja esa terminal abierta mientras usas la aplicación y para detener el servidor presiona `Ctrl + C`.
+
+---
+
+## Capturas de pantalla
+
+### Formulario de registro
+
+![Formulario de registro](docs/formulario.png)
+
+### Formulario de registro
+
+![Posibles errores de registro](docs/error-datos.png)
+
+### Confirmación al guardar
+
+![Modal de confirmación](docs/confirmacion.png)
+
+### Listado de reseñas
+
+![Listado de reseñas](docs/listado.png)
+
+---
+
+## Mis notas <3
+
+### ¿En qué archivos o carpetas están el Modelo, la Vista y el Controlador de tu proyecto?
+
+- **Modelo:** `app/Models/EncuestaSatisfaccion.php`. Indica que la tabla se llama `encuestas_satisfaccion` mediante `protected $table` y define los campos asignables en `$fillable`.
+- **Vistas:** `resources/views/encuestas/create.blade.php` (formulario) y `resources/views/encuestas/index.blade.php` (listado). Son plantillas Blade que muestran la interfaz, los errores de validación y la confirmación.
+- **Controlador:** `app/Http/Controllers/EncuestaSatisfaccionController.php`. Recibe las peticiones, valida los datos en el backend con `$request->validate()`, guarda o consulta usando el modelo y devuelve las vistas.
+- **Rutas:** `routes/web.php`, donde conecto cada URL con su método del controlador.
+- **Migración:** `database/migrations/..._create_encuestas_satisfaccion_table.php`, que define las columnas de la tabla.
+
+### ¿Por qué es importante validar en el backend aunque ya se valide en el frontend?
+
+La validación en el frontend mejora la experiencia del usuario porque da retroalimentación inmediata, pero no es confiable como medida de seguridad, ya que se ejecuta en el navegador y el usuario puede saltarla fácilmente.
+Por eso la validación en el backend es obligatoria, es la única capa que yo controlo y la última defensa antes de guardar datos. Laravel valida con $request->validate() en el controlador, asegurando que el nombre y el correo cumplan los límites, que el correo tenga formato válido, que la calificación esté entre 1 y 5 y que los comentarios no superen los 500 caracteres. Así se protege la integridad de la base de datos y las reglas de negocio quedan centralizadas para cualquier cliente que use la aplicación.
+
+### ¿Qué parte te costó más trabajo y cómo la resolviste?
+
+La configuración inicial del entorno en Windows debido a que PHP no se reconocía en la terminal y Composer falló porque faltaba la extensión `zip`. Lo resolví agregando `C:\xampp\php` al `PATH`, activando las extensiones necesarias en `C:\xampp\php\php.ini` y reiniciando la terminal. También configuré un token de acceso personal para poder hacer `git push` a GitHub. En la interfaz, corregí el desbordamiento de textos largos en el listado y reemplacé las alertas nativas del navegador por un modal de validación propio.
+
+### ¿Qué herramientas de IA usaste y para qué?
+
+Usé un asistente de IA para:
+- Diagnosticar y resolver los errores iniciales de PHP, Composer y la extensión `zip`.
+- Guiarme en la configuración de Git y GitHub (token de acceso personal).
+- Revisar la estructura MVC y las reglas de validación en el backend.
+- Sugerir mejoras de diseño con Tailwind CSS.
+- Apoyarme en la redacción y revisión de este README.
+
+Todas las decisiones, pruebas y ajustes finales fueron verificados manualmente en el proyecto por mi persona c:
+
+---
+
+## Verificación rápida (solo por si necesitas)
+
+Comandos útiles para confirmar que todo está funcionando:
+
+```bash
+php artisan --version
+php artisan migrate:status
+php artisan route:list
+php artisan db:table encuestas_satisfaccion
+```
