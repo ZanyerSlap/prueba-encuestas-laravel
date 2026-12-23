@@ -131,19 +131,19 @@ http://127.0.0.1:8000
 
 ### Formulario de registro
 
-![Formulario de registro](docs/formulario.png)
+![Formulario de registro](app/docs/formulario.png)
 
 ### Formulario de registro
 
-![Posibles errores de registro](docs/error-datos.png)
+![Posibles errores de registro](app/docs/error-datos.png)
 
 ### Confirmación al guardar
 
-![Modal de confirmación](docs/confirmacion.png)
+![Modal de confirmación](app/docs/confirmacion.png)
 
 ### Listado de reseñas
 
-![Listado de reseñas](docs/listado.png)
+![Listado de reseñas](app/docs/listado.png)
 
 ---
 
