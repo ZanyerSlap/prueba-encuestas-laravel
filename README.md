@@ -189,3 +189,19 @@ php artisan migrate:status
 php artisan route:list
 php artisan db:table encuestas_satisfaccion
 ```
+## Decisiones que tomé
+
+Durante la prueba me topé con varios detalles que no estaban del todo definidos o que chocaban entre sí. Aquí explico cómo los interpreté y por qué los resolví así:
+
+### 1. Base de datos 
+Una de mis dudas principales fue si la base de datos debía estar publicada en internet o si ustedes esperaban entrar y ver los registros que yo hubiera dejado cargados desde mi computadora. El documento no especifica si la app debe estar desplegada ni menciona datos de prueba iniciales.
+
+**Qué hice:** configuré **SQLite local** (`database/database.sqlite`) y no dejé datos precargados (seeders).  
+**Por qué:** el requerimiento pide que se incluya la forma de crear la base de datos y que sea fácil de instalar. Con SQLite, cualquiera clona el repo, corre las migraciones y la base queda lista en segundos sin instalar MySQL ni configurar usuarios. Si ustedes necesitaran ver registros previos, bastaría con agregar un seeder y ejecutar `php artisan db:seed`, pero no lo incluí porque no se pedía y prefiero que la app se pruebe desde cero.
+
+### 2. Autenticación y reseñas
+El documento no menciona autenticación ni si un mismo correo puede enviar varias reseñas.
+
+**Qué hice:** dejé la aplicación **pública (sin login)** y permití que un mismo correo registre varias opiniones.  
+**Por qué:** se trata de una encuesta de satisfacción, no de un sistema de cuentas. Si un cliente califica el servicio dos veces en momentos distintos, tiene sentido que pueda hacerlo; bloquearlo no estaba en los requisitos y complicaría las pruebas.
+
